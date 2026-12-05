@@ -7,7 +7,7 @@
  */
 const googleLogin = async (googleToken : string) => {
 
-    const response = await fetch('http://192.168.86.123:3000/auth/google',
+    const response = await fetch('http://192.168.86.123:3000/user/google',
         {
             method: 'POST',
             headers: {

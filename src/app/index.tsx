@@ -1,9 +1,12 @@
 import { StyleSheet } from 'react-native';
+import { GoogleSignInButton } from 'react-native-nitro-google-signin';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing, appColors } from '@/constants/theme';
+
+import googleLogin from '../api/login/googleLogin';
 
 
 export default function Login() {
@@ -14,6 +17,14 @@ export default function Login() {
         <ThemedView style={styles.heroSection}>
           <ThemedText type='title' style={styles.title}> Beacon Peach</ThemedText>
           {/* <AppButton title="Login" onPress={ () => {}} variant="primary" disabled={false} /> */}
+          <GoogleSignInButton
+            colorScheme="light"
+            size='wide'
+            disabled={false}
+            signInBehavior='credentialManager'
+            onSignInSuccess={(data) => googleLogin(data.idToken)}
+            onSignInError={(error) => console.log(error)}
+          ></GoogleSignInButton>
         </ThemedView>
       </SafeAreaView>
     </ThemedView>

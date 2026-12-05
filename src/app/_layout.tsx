@@ -3,7 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { StyleSheet, View, useColorScheme } from 'react-native';
-import { GoogleOneTapSignIn } from 'react-native-nitro-google-signin';
+import { GoogleOneTapSignIn, } from 'react-native-nitro-google-signin';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';

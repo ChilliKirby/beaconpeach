@@ -5,11 +5,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing, appColors } from '@/constants/theme';
-
-import googleLogin from '../api/login/googleLogin';
+import { useRouter } from 'expo-router';
+import googleLogin from '../../api/login/googleLogin';
 
 
 export default function Login() {
+
+  const router = useRouter();
+
+const loginWithGoogle = async (googleIdToken: string) => {
+  const user = await googleLogin(googleIdToken);
+  console.log("kdjfolsijf")
+  router.push('/create-user');
+  // if(user.success == true){
+
+  // }
+
+}
 
   return (
     <ThemedView style={styles.container}>
@@ -22,7 +34,7 @@ export default function Login() {
             size='wide'
             disabled={false}
             signInBehavior='credentialManager'
-            onSignInSuccess={(data) => googleLogin(data.idToken)}
+            onSignInSuccess={(data) => loginWithGoogle(data.idToken)}
             onSignInError={(error) => console.log(error)}
           ></GoogleSignInButton>
         </ThemedView>

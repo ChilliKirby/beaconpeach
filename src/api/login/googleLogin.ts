@@ -24,7 +24,7 @@ const googleLogin = async (googleToken : string) => {
     }
 
     const data = await response.json();
-    console.log(data);
+  
     return data;
 };
 

@@ -2,7 +2,7 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StyleSheet, View, useColorScheme } from 'react-native';
+import { StyleSheet, useColorScheme } from 'react-native';
 import { GoogleOneTapSignIn, } from 'react-native-nitro-google-signin';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -28,10 +28,10 @@ export default function TabLayout() {
       <StatusBar style="light" />
       <AnimatedSplashOverlay />
       <AppTabs />
-      <View
+      {/* <View
         pointerEvents="none"
         style={[styles.statusBarBackground, { height: insets.top }]}
-      />
+      /> */}
     </ThemeProvider>
   );
 }

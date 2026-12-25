@@ -14,11 +14,13 @@ export default function Login() {
 
   const loginWithGoogle = async (googleIdToken: string) => {
     const user = await googleLogin(googleIdToken);
-    console.log(user)
+    
     if (user.isNewUser == true) {
       router.push({
         pathname: '/create-user',
-       
+        params: {
+          googleIdToken: googleIdToken
+        }
       });
     }
     // if(user.success == true){

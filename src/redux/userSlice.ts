@@ -4,7 +4,6 @@ import { createSlice } from '@reduxjs/toolkit';
 interface appUser {
     id: string;
     name: string;
-    photo?: string;
 }
 
 interface UserState{

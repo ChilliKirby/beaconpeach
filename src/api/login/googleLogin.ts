@@ -20,7 +20,7 @@ const googleLogin = async (googleToken : string) => {
     );
 
     if(!response.ok){
-        throw new Error('Backend authentication failed');
+        throw new Error('googleLogin Backend authentication failed');
     }
 
     const data = await response.json();

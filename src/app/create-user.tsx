@@ -4,10 +4,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from "@/components/themed-text";
 import styles from "@/styles";
+import googleLogin from "@/api/login/googleLogin";
+import { useAppDispatch } from "@/hooks/hooks";
+import { setUser } from "@/redux/userSlice";
 
 
 export default function CreateUser() {
 
+    const dispatch = useAppDispatch();
+
+    const googleSignUp = async (token: string) => {
+        try{
+            const user = await googleLogin(token);
+
+           
+        }
+    }
     
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -22,14 +34,7 @@ export default function CreateUser() {
                     </ThemedText>
 
                     
-                    <GoogleSignInButton
-                        colorScheme="light"
-                        size={'wide'}
-                        disabled={false}
-                        signInBehavior='credentialManager'
-                        onSignInSuccess={(data) => console.log('need to implement')}
-                        onSignInError={(error) => console.log(error)}
-                    />
+                    
                     
 
                 </ThemedView>

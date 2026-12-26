@@ -1,12 +1,10 @@
 import { ThemedView } from "@/components/themed-view";
-import { GoogleSignInButton } from "react-native-nitro-google-signin";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from "@/components/themed-text";
-import styles from "@/styles";
 import googleLogin from "@/api/login/googleLogin";
+import { ThemedText } from "@/components/themed-text";
 import { useAppDispatch } from "@/hooks/hooks";
-import { setUser } from "@/redux/userSlice";
+import styles from "@/styles";
 
 
 export default function CreateUser() {
@@ -18,6 +16,8 @@ export default function CreateUser() {
             const user = await googleLogin(token);
 
            
+        } catch(error){
+            
         }
     }
     

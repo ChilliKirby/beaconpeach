@@ -1,4 +1,5 @@
 import { ThemedView } from "@/components/themed-view";
+import { useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import googleLogin from "@/api/login/googleLogin";
@@ -8,19 +9,20 @@ import styles from "@/styles";
 
 
 export default function CreateUser() {
-
+    
+    const {credentialType, token} = useLocalSearchParams();
     const dispatch = useAppDispatch();
 
     const googleSignUp = async (token: string) => {
-        try{
+        try {
             const user = await googleLogin(token);
 
-           
-        } catch(error){
-            
+
+        } catch (error) {
+
         }
     }
-    
+
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <ThemedView style={[styles.container,]} >
@@ -30,12 +32,18 @@ export default function CreateUser() {
                     </ThemedText>
 
                     <ThemedText>
-                        Let's create a new account using:
+                        Let's create a new Beacon Peach profile{'\n'}using your {credentialType} account:
                     </ThemedText>
 
-                    
-                    
-                    
+                    <ThemedText>
+                        Enter a user name
+                    </ThemedText>
+
+
+
+
+
+
 
                 </ThemedView>
 

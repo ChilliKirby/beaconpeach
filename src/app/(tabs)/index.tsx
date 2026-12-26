@@ -16,16 +16,18 @@ export default function Login() {
     const user = await googleLogin(googleIdToken);
     
     if (user.isNewUser == true) {
-      router.push({
-        pathname: '/create-user',
-        params: {
-          googleIdToken: googleIdToken
-        }
-      });
-    }
+    //   router.push({
+    //     pathname: '/create-user',
+    //     params: {
+    //       credentialType: "google",
+    //       googleIdToken: googleIdToken,
+
+    //     }
+    //   });
+    // }
     // if(user.success == true){
 
-    // }
+    }
 
   }
 

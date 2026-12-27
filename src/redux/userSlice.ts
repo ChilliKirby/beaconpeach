@@ -2,8 +2,9 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
 interface appUser {
-    id: string;
+    _id: string;
     name: string;
+    profileImage: string;
 }
 
 interface UserState{

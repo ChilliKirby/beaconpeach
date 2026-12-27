@@ -24,8 +24,8 @@ const googleLogin = async (googleToken : string) => {
     }
 
     const data = await response.json();
-  
-    return data;
+    const user = data.user;
+    return user;
 };
 
 export default googleLogin;

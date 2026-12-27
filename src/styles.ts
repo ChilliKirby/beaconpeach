@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { Spacing, appColors } from "./constants/theme";
+import { appColors } from "./constants/theme";
 
  
 
@@ -10,6 +10,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     flexDirection: 'row',
+    //backgroundColor: '#345'
   },
   heroSection: {
     flex: 1,
@@ -18,7 +19,6 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    gap: Spacing.four,
     backgroundColor:'#000000'
   },
   title: {

@@ -3,6 +3,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useAppDispatch } from '@/hooks/hooks';
+import { setUser } from '@/redux/userSlice';
 import styles from '@/styles';
 import { useRouter } from 'expo-router';
 import googleLogin from '../../api/login/googleLogin';
@@ -11,22 +13,16 @@ import googleLogin from '../../api/login/googleLogin';
 export default function Login() {
 
   const router = useRouter();
+  
+  const dispatch = useAppDispatch();
 
   const loginWithGoogle = async (googleIdToken: string) => {
     const user = await googleLogin(googleIdToken);
     
-    if (user.isNewUser == true) {
-    //   router.push({
-    //     pathname: '/create-user',
-    //     params: {
-    //       credentialType: "google",
-    //       googleIdToken: googleIdToken,
-
-    //     }
-    //   });
-    // }
-    // if(user.success == true){
-
+    if (user) {
+    dispatch(setUser(user));
+    
+    router.push('/home')
     }
 
   }
@@ -47,6 +43,7 @@ export default function Login() {
             onSignInError={(error) => console.log(error)}
           ></GoogleSignInButton>
         </ThemedView>
+        
       </ThemedView>
     </SafeAreaView>
 

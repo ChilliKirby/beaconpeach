@@ -33,7 +33,7 @@ export default function TabLayout() {
        
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="create-user" />
+          
         </Stack>
       </ThemeProvider>
     </Provider>

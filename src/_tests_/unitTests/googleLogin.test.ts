@@ -43,6 +43,22 @@ describe('googleLogin', () => {
         const result = await googleLogin(googleToken);
 
         expect(result).toEqual(mockUser);
+    });
+
+    it('should throw error when backend returns a null', async() => {
+
+        const mockUser = null;
+
+        mockFetch.mockResolvedValueOnce({
+            ok: true,
+            json: jest.fn().mockResolvedValueOnce({
+                user: mockUser
+            })
+            
+        })
+
+        await expect(googleLogin(googleToken))
+            .rejects.toThrow('Invalid backend response');
     })
 
 });

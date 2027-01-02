@@ -25,6 +25,10 @@ const googleLogin = async (googleToken : string) => {
 
     const data = await response.json();
     const user = data.user;
+
+    if(!user){
+        throw new Error('Invalid backend response');
+    }
     return user;
 };
 
